@@ -84,7 +84,7 @@ export class Viewer {
                                         const children = $(body).children(':visible');
                                         children.hide();
                                         $(body).addClass("review");
-                                        viewer._wrapUntaggedNumbers($(body));
+                                        viewer._wrapUntaggedNumbers(body);
                                         children.show();
                                         resolve();
                                     });
@@ -168,14 +168,14 @@ export class Viewer {
     }
 
 
-    _wrapUntaggedNumbers(n) {
-        const viewer = this;
+    _wrapUntaggedNumbers(root) {
         const ixHiddenStyleRE = /(?:^|\s|;)-(?:sec|esef)-ix-hidden:\s*([^\s;]+)/;
-        const ignoreFullMatch = localName(n.get(0).nodeName.toUpperCase()) === 'NONNUMERIC';
+        const pending = [root];
 
-        n.contents().each(function () {
-            if (this.nodeType === Node.ELEMENT_NODE) {
-                const name = localName(this.nodeName.toUpperCase());
+        while (pending.length > 0) {
+            const node = pending.pop();
+            if (node.nodeType === Node.ELEMENT_NODE) {
+                const name = localName(node.nodeName.toUpperCase());
                 /*
                  * Content in text tags should not be considered tagged, so carry
                  * on searching if it's not:
@@ -192,14 +192,19 @@ export class Viewer {
                  */
                 if (!(
                         name === 'NONFRACTION' ||
-                        (name === 'NONNUMERIC' && this.getAttribute('format') !== null) ||
-                        (this.hasAttribute('style') && this.getAttribute('style').match(ixHiddenStyleRE))
+                        (name === 'NONNUMERIC' && node.getAttribute('format') !== null) ||
+                        (node.hasAttribute('style') && node.getAttribute('style').match(ixHiddenStyleRE))
                 )) {
-                    viewer._wrapUntaggedNumbers($(this));
+                    // Push in reverse so children are processed in document order.
+                    for (const child of Array.from(node.childNodes).reverse()) {
+                        pending.push(child);
+                    }
                 }
             }
-            else if (this.nodeType === Node.TEXT_NODE) {
-                const input = this.nodeValue;
+            else if (node.nodeType === Node.TEXT_NODE) {
+                const parent = node.parentNode;
+                const ignoreFullMatch = localName(parent.nodeName.toUpperCase()) === 'NONNUMERIC';
+                const input = node.nodeValue;
                 const output = $("<div></div>");
                 let pos = 0;
                 numberMatchSearch(input, function (m, do_not_want, is_date) {
@@ -209,7 +214,7 @@ export class Viewer {
                     // A match covering the whole of a nonNumeric's text content
                     // is considered tagged.
                     if (do_not_want ||
-                            (ignoreFullMatch && m.index === 0 && m.index + m[0].length === input.length && input === n.text())) {
+                            (ignoreFullMatch && m.index === 0 && m.index + m[0].length === input.length && input === parent.textContent)) {
                         output.append(document.createTextNode(m[0]));
                     }
                     else {
@@ -224,9 +229,9 @@ export class Viewer {
                 if (pos < input.length) {
                     output.append(document.createTextNode(input.substring(pos, input.length)));
                 }
-                $(this).replaceWith(output.contents());
+                $(node).replaceWith(output.contents());
             }
-        });
+        }
     }
 
     /*

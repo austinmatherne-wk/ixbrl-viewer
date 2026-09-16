@@ -1,0 +1,143 @@
+{
+  "stamp": "2026-09-16",
+  "runs": 5,
+  "treatment": "ee11b50b21bb42dd5d863cc4f327228c2e1dafbe",
+  "control": "4146ac99fd61197530c9dfd3266bfbb5e32db211",
+  "config": {
+    "review": true,
+    "searchOnStartup": true,
+    "highlightFactsOnStartup": true,
+    "cpuThrottle": 1,
+    "headless": true
+  },
+  "method": {
+    "armOrder": "alternating",
+    "loaderRemoved": "MutationObserver on direct children of #ixv",
+    "drained": "#ixv.post-processing-complete and #inspector.search-ready",
+    "frameWindow": "second frame after loader removal through second frame after drain",
+    "units": "milliseconds"
+  },
+  "raw": {
+    "principal--inline": {
+      "treatment": {
+        "loaderRemoved": [25787.2, 21824.1, 21509.2, 23559.5, 21608.3],
+        "drained": [54317.6, 50924.9, 50216.4, 52522.2, 51052.3],
+        "maxFrameGap": [1883.3, 1783.2, 1716.5, 1866.6, 1699.9]
+      },
+      "control": {
+        "loaderRemoved": [31572.1, 31322.5, 31757.7, 31775.0, 31831.4],
+        "drained": [44020.5, 43819.6, 44207.8, 44294.1, 44266.8],
+        "maxFrameGap": [1883.2, 1849.9, 1849.9, 1850.0, 1866.6]
+      }
+    },
+    "pacific--inline": {
+      "treatment": {
+        "loaderRemoved": [13931.0, 13876.5, 14956.7, 14000.5, 13404.7],
+        "drained": [32965.5, 33231.5, 35315.4, 33387.4, 32646.9],
+        "maxFrameGap": [866.6, 883.4, 949.9, 866.6, 883.3]
+      },
+      "control": {
+        "loaderRemoved": [20526.6, 21144.4, 20925.7, 20920.9, 20041.1],
+        "drained": [27959.2, 28431.9, 28340.0, 28357.0, 27036.1],
+        "maxFrameGap": [966.7, 966.7, 949.9, 966.6, 883.4]
+      }
+    },
+    "blackstone--inline": {
+      "treatment": {
+        "loaderRemoved": [8593.6, 5825.0, 5725.4, 5775.2, 5791.7],
+        "drained": [16334.9, 13649.2, 13508.2, 13618.5, 13567.9],
+        "maxFrameGap": [833.3, 833.3, 833.3, 850.0, 816.7]
+      },
+      "control": {
+        "loaderRemoved": [8076.9, 8122.3, 8091.1, 9100.2, 8010.3],
+        "drained": [13624.2, 13630.3, 13693.9, 14754.9, 13641.6],
+        "maxFrameGap": [816.5, 833.3, 816.8, 833.2, 866.6]
+      }
+    }
+  },
+  "summaries": {
+    "principal--inline": {
+      "treatment": {
+        "loaderRemoved": 21824.1,
+        "drained": 51052.3,
+        "drainGap": 28962.7,
+        "p95FrameGap": 50.0,
+        "maxFrameGap": 1783.2,
+        "clickHandler": 7.8,
+        "clickWall": 16.7
+      },
+      "control": {
+        "loaderRemoved": 31757.7,
+        "drained": 44207.8,
+        "drainGap": 12450.1,
+        "p95FrameGap": 16.7,
+        "maxFrameGap": 1850.0,
+        "clickHandler": 22.4,
+        "clickWall": 27.3
+      },
+      "delta": {
+        "loaderMilliseconds": -9933.6,
+        "loaderPercent": -31.3,
+        "drainedMilliseconds": 6844.5,
+        "drainedPercent": 15.5
+      }
+    },
+    "pacific--inline": {
+      "treatment": {
+        "loaderRemoved": 13931.0,
+        "drained": 33231.5,
+        "drainGap": 19355.0,
+        "p95FrameGap": 50.0,
+        "maxFrameGap": 883.3,
+        "clickHandler": 5.6,
+        "clickWall": 28.5
+      },
+      "control": {
+        "loaderRemoved": 20920.9,
+        "drained": 28340.0,
+        "drainGap": 7414.3,
+        "p95FrameGap": 16.8,
+        "maxFrameGap": 966.6,
+        "clickHandler": 18.8,
+        "clickWall": 20.0
+      },
+      "delta": {
+        "loaderMilliseconds": -6989.9,
+        "loaderPercent": -33.4,
+        "drainedMilliseconds": 4891.5,
+        "drainedPercent": 17.3
+      }
+    },
+    "blackstone--inline": {
+      "treatment": {
+        "loaderRemoved": 5791.7,
+        "drained": 13618.5,
+        "drainGap": 7782.8,
+        "p95FrameGap": 16.8,
+        "maxFrameGap": 833.3,
+        "clickHandler": 3.3,
+        "clickWall": 12.6
+      },
+      "control": {
+        "loaderRemoved": 8091.1,
+        "drained": 13641.6,
+        "drainGap": 5602.8,
+        "p95FrameGap": 16.8,
+        "maxFrameGap": 833.2,
+        "clickHandler": 4.3,
+        "clickWall": 9.3
+      },
+      "delta": {
+        "loaderMilliseconds": -2299.4,
+        "loaderPercent": -28.4,
+        "drainedMilliseconds": -23.1,
+        "drainedPercent": -0.2
+      }
+    }
+  },
+  "caveats": [
+    "The first treatment run was cold and was retained.",
+    "The benchmark used external observation rather than source instrumentation.",
+    "The treatment branch was based on the control commit, not current upstream master."
+  ]
+}

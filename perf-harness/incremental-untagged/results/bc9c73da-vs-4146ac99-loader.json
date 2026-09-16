@@ -1,0 +1,365 @@
+{
+  "stamp": "2026-09-16T22-43-39-210Z",
+  "runs": 5,
+  "stopAtLoader": true,
+  "fixtures": [
+    "principal--inline",
+    "pacific--inline",
+    "blackstone--inline"
+  ],
+  "config": {
+    "review": true,
+    "searchOnStartup": true,
+    "highlightFactsOnStartup": true
+  },
+  "machine": {
+    "platform": "darwin",
+    "arch": "arm64",
+    "cpus": 10,
+    "model": "Apple M1 Max",
+    "totalMemBytes": 68719476736
+  },
+  "chrome": "Chrome/153.0.8010.48",
+  "arms": [
+    {
+      "name": "treatment",
+      "root": "/tmp/ixv-bench-opt",
+      "port": 8920,
+      "sha": "bc9c73da850fa50d7004c2e8894f63cd8b220eae",
+      "branch": null,
+      "dirty": true,
+      "bundleBytes": 6008191
+    },
+    {
+      "name": "control",
+      "root": "/tmp/ixv-bench-control",
+      "port": 8921,
+      "sha": "4146ac99fd61197530c9dfd3266bfbb5e32db211",
+      "branch": null,
+      "dirty": true,
+      "bundleBytes": 6007063
+    }
+  ],
+  "results": [
+    {
+      "arm": "treatment",
+      "slug": "principal--inline",
+      "run": 0,
+      "loaderRemoved": 30337.69999998808,
+      "loaderRemovedFrame": 30353
+    },
+    {
+      "arm": "control",
+      "slug": "principal--inline",
+      "run": 0,
+      "loaderRemoved": 31829.80000001192,
+      "loaderRemovedFrame": 31843.2
+    },
+    {
+      "arm": "control",
+      "slug": "principal--inline",
+      "run": 1,
+      "loaderRemoved": 32773.69999998808,
+      "loaderRemovedFrame": 32787.5
+    },
+    {
+      "arm": "treatment",
+      "slug": "principal--inline",
+      "run": 1,
+      "loaderRemoved": 27024.70000000298,
+      "loaderRemovedFrame": 27037.1
+    },
+    {
+      "arm": "treatment",
+      "slug": "principal--inline",
+      "run": 2,
+      "loaderRemoved": 26679.59999999404,
+      "loaderRemovedFrame": 26693.7
+    },
+    {
+      "arm": "control",
+      "slug": "principal--inline",
+      "run": 2,
+      "loaderRemoved": 32153.60000000894,
+      "loaderRemovedFrame": 32169.2
+    },
+    {
+      "arm": "control",
+      "slug": "principal--inline",
+      "run": 3,
+      "loaderRemoved": 32388.79999999702,
+      "loaderRemovedFrame": 32404.8
+    },
+    {
+      "arm": "treatment",
+      "slug": "principal--inline",
+      "run": 3,
+      "loaderRemoved": 26993,
+      "loaderRemovedFrame": 27003.3
+    },
+    {
+      "arm": "treatment",
+      "slug": "principal--inline",
+      "run": 4,
+      "loaderRemoved": 27171.19999998808,
+      "loaderRemovedFrame": 27183.2
+    },
+    {
+      "arm": "control",
+      "slug": "principal--inline",
+      "run": 4,
+      "loaderRemoved": 31894.10000000894,
+      "loaderRemovedFrame": 31922.5
+    },
+    {
+      "arm": "treatment",
+      "slug": "pacific--inline",
+      "run": 0,
+      "loaderRemoved": 17125.60000000894,
+      "loaderRemovedFrame": 17141.8
+    },
+    {
+      "arm": "control",
+      "slug": "pacific--inline",
+      "run": 0,
+      "loaderRemoved": 21106.60000000894,
+      "loaderRemovedFrame": 21123.7
+    },
+    {
+      "arm": "control",
+      "slug": "pacific--inline",
+      "run": 1,
+      "loaderRemoved": 22211.20000000298,
+      "loaderRemovedFrame": 22227.3
+    },
+    {
+      "arm": "treatment",
+      "slug": "pacific--inline",
+      "run": 1,
+      "loaderRemoved": 16987,
+      "loaderRemovedFrame": 17001.6
+    },
+    {
+      "arm": "treatment",
+      "slug": "pacific--inline",
+      "run": 2,
+      "loaderRemoved": 17143.80000001192,
+      "loaderRemovedFrame": 17159.7
+    },
+    {
+      "arm": "control",
+      "slug": "pacific--inline",
+      "run": 2,
+      "loaderRemoved": 21207.09999999404,
+      "loaderRemovedFrame": 21221.4
+    },
+    {
+      "arm": "control",
+      "slug": "pacific--inline",
+      "run": 3,
+      "loaderRemoved": 21001.90000000596,
+      "loaderRemovedFrame": 21015
+    },
+    {
+      "arm": "treatment",
+      "slug": "pacific--inline",
+      "run": 3,
+      "loaderRemoved": 17076.5,
+      "loaderRemovedFrame": 17088.5
+    },
+    {
+      "arm": "treatment",
+      "slug": "pacific--inline",
+      "run": 4,
+      "loaderRemoved": 17156.60000000894,
+      "loaderRemovedFrame": 17168.7
+    },
+    {
+      "arm": "control",
+      "slug": "pacific--inline",
+      "run": 4,
+      "loaderRemoved": 21157.20000000298,
+      "loaderRemovedFrame": 21175
+    },
+    {
+      "arm": "treatment",
+      "slug": "blackstone--inline",
+      "run": 0,
+      "loaderRemoved": 7325.79999999702,
+      "loaderRemovedFrame": 7339.2
+    },
+    {
+      "arm": "control",
+      "slug": "blackstone--inline",
+      "run": 0,
+      "loaderRemoved": 8346.79999999702,
+      "loaderRemovedFrame": 8361.3
+    },
+    {
+      "arm": "control",
+      "slug": "blackstone--inline",
+      "run": 1,
+      "loaderRemoved": 8289.09999999404,
+      "loaderRemovedFrame": 8305.6
+    },
+    {
+      "arm": "treatment",
+      "slug": "blackstone--inline",
+      "run": 1,
+      "loaderRemoved": 7339.4000000059605,
+      "loaderRemovedFrame": 7350.3
+    },
+    {
+      "arm": "treatment",
+      "slug": "blackstone--inline",
+      "run": 2,
+      "loaderRemoved": 7380.5999999940395,
+      "loaderRemovedFrame": 7387
+    },
+    {
+      "arm": "control",
+      "slug": "blackstone--inline",
+      "run": 2,
+      "loaderRemoved": 8270.59999999404,
+      "loaderRemovedFrame": 8287.7
+    },
+    {
+      "arm": "control",
+      "slug": "blackstone--inline",
+      "run": 3,
+      "loaderRemoved": 8297.800000011921,
+      "loaderRemovedFrame": 8329.7
+    },
+    {
+      "arm": "treatment",
+      "slug": "blackstone--inline",
+      "run": 3,
+      "loaderRemoved": 7351.9000000059605,
+      "loaderRemovedFrame": 7369.1
+    },
+    {
+      "arm": "treatment",
+      "slug": "blackstone--inline",
+      "run": 4,
+      "loaderRemoved": 7300.899999991059,
+      "loaderRemovedFrame": 7315
+    },
+    {
+      "arm": "control",
+      "slug": "blackstone--inline",
+      "run": 4,
+      "loaderRemoved": 8272.79999999702,
+      "loaderRemovedFrame": 8277
+    }
+  ],
+  "summaries": [
+    {
+      "slug": "principal--inline",
+      "arm": "treatment",
+      "loaderRemoved": {
+        "median": 27024.70000000298,
+        "min": 26679.59999999404,
+        "max": 30337.69999998808,
+        "spread": 3658.0999999940395,
+        "n": 5
+      },
+      "loaderRemovedFrame": {
+        "median": 27037.1,
+        "min": 26693.7,
+        "max": 30353,
+        "spread": 3659.2999999999993,
+        "n": 5
+      }
+    },
+    {
+      "slug": "principal--inline",
+      "arm": "control",
+      "loaderRemoved": {
+        "median": 32153.60000000894,
+        "min": 31829.80000001192,
+        "max": 32773.69999998808,
+        "spread": 943.8999999761581,
+        "n": 5
+      },
+      "loaderRemovedFrame": {
+        "median": 32169.2,
+        "min": 31843.2,
+        "max": 32787.5,
+        "spread": 944.2999999999993,
+        "n": 5
+      }
+    },
+    {
+      "slug": "pacific--inline",
+      "arm": "treatment",
+      "loaderRemoved": {
+        "median": 17125.60000000894,
+        "min": 16987,
+        "max": 17156.60000000894,
+        "spread": 169.6000000089407,
+        "n": 5
+      },
+      "loaderRemovedFrame": {
+        "median": 17141.8,
+        "min": 17001.6,
+        "max": 17168.7,
+        "spread": 167.10000000000218,
+        "n": 5
+      }
+    },
+    {
+      "slug": "pacific--inline",
+      "arm": "control",
+      "loaderRemoved": {
+        "median": 21157.20000000298,
+        "min": 21001.90000000596,
+        "max": 22211.20000000298,
+        "spread": 1209.2999999970198,
+        "n": 5
+      },
+      "loaderRemovedFrame": {
+        "median": 21175,
+        "min": 21015,
+        "max": 22227.3,
+        "spread": 1212.2999999999993,
+        "n": 5
+      }
+    },
+    {
+      "slug": "blackstone--inline",
+      "arm": "treatment",
+      "loaderRemoved": {
+        "median": 7339.4000000059605,
+        "min": 7300.899999991059,
+        "max": 7380.5999999940395,
+        "spread": 79.70000000298023,
+        "n": 5
+      },
+      "loaderRemovedFrame": {
+        "median": 7350.3,
+        "min": 7315,
+        "max": 7387,
+        "spread": 72,
+        "n": 5
+      }
+    },
+    {
+      "slug": "blackstone--inline",
+      "arm": "control",
+      "loaderRemoved": {
+        "median": 8289.09999999404,
+        "min": 8270.59999999404,
+        "max": 8346.79999999702,
+        "spread": 76.20000000298023,
+        "n": 5
+      },
+      "loaderRemovedFrame": {
+        "median": 8305.6,
+        "min": 8277,
+        "max": 8361.3,
+        "spread": 84.29999999999927,
+        "n": 5
+      }
+    }
+  ]
+}

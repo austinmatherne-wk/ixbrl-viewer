@@ -1,5 +1,16 @@
 # Performance handoff: incremental untagged wrapping
 
+## Latest follow-up
+
+The original treatment in this document has been superseded by
+`perf/optimize-untagged-walk` and
+`perf/optimize-and-defer-untagged-walk`.
+
+See `OPTIMIZATION-COMPARISON.md` for the five-run comparison. The result keeps
+deferral. After controlling for the stack rewrite, it still removes 3.12 to
+4.89 seconds from Principal and Pacific loader time and 1.24 seconds from
+Blackstone.
+
 ## Purpose
 
 This note records the performance check of `perf/incremental-untagged-walk`

@@ -2,11 +2,14 @@
 
 import $ from 'jquery'
 import { Viewer } from './viewer.js';
+import { runGenerator } from './util.js';
 
 jest.mock('./number-matcher.js');
 const nms = require('./number-matcher.js');
 
 describe("Find untagged numbers pre-process", () => {
+    beforeEach(() => jest.useFakeTimers());
+    afterEach(() => jest.useRealTimers());
 
     var viewer = new Viewer(null, $(this), null);
     test("Check search text", () => {
@@ -83,7 +86,8 @@ describe("Find untagged numbers pre-process", () => {
             nms.numberMatchSearch = jest.fn();
             const root = document.createElement("div");
             root.innerHTML = t.input;
-            viewer._wrapUntaggedNumbers(root);
+            runGenerator(viewer._wrapUntaggedNumbers(root));
+            jest.runAllTimers();
             // Create an array of the first argument to each call to
             // numberMatchSearch
             const matches = nms.numberMatchSearch.mock.calls.map((e) => e[0]);

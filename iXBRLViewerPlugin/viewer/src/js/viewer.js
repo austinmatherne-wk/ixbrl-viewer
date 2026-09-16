@@ -10,6 +10,9 @@ import { MessageBox } from './messagebox.js';
 
 export class DocumentTooLargeError extends Error {}
 
+// Time one task may spend wrapping before yielding, about half a frame.
+const UNTAGGED_WRAP_BUDGET_MS = 8;
+
 function localName(e) {
     if (e.indexOf(':') == -1) {
         return e
@@ -77,18 +80,7 @@ export class Viewer {
                             const body = $(iframe).contents().find("body").get(0);
                             await viewer._iv.pluginPromise('preProcessiXBRL', body, docIndex);
                             if (viewer._iv.isReviewModeEnabled()) {
-                                await new Promise((resolve, _) => {
-                                    viewer._iv.setProgress("Finding untagged numbers and dates").then(() => {
-                                        // Temporarily hide all children of "body" to avoid constant
-                                        // re-layouts when wrapping untagged numbers
-                                        const children = $(body).children(':visible');
-                                        children.hide();
-                                        $(body).addClass("review");
-                                        viewer._wrapUntaggedNumbers(body);
-                                        children.show();
-                                        resolve();
-                                    });
-                                });
+                                $(body).addClass("review");
                             }
                         }
                     })()
@@ -168,9 +160,15 @@ export class Viewer {
     }
 
 
-    _wrapUntaggedNumbers(root) {
+    /*
+     * Wraps untagged numbers and dates beneath root in review highlight spans.
+     * Yields once a task has spent its time budget so a large document can
+     * be processed over several tasks without blocking user interaction.
+     */
+    * _wrapUntaggedNumbers(root) {
         const ixHiddenStyleRE = /(?:^|\s|;)-(?:sec|esef)-ix-hidden:\s*([^\s;]+)/;
         const pending = [root];
+        let taskStart = performance.now();
 
         while (pending.length > 0) {
             const node = pending.pop();
@@ -230,6 +228,10 @@ export class Viewer {
                     output.append(document.createTextNode(input.substring(pos, input.length)));
                 }
                 $(node).replaceWith(output.contents());
+            }
+            if (performance.now() - taskStart > UNTAGGED_WRAP_BUDGET_MS) {
+                yield;
+                taskStart = performance.now();
             }
         }
     }
@@ -939,8 +941,19 @@ export class Viewer {
         }
     }
 
+    * _postLoadWork() {
+        // postProcess reads layout, so it runs before the walk starts
+        // dirtying it.
+        yield* this.postProcess();
+        if (this._iv.isReviewModeEnabled()) {
+            for (const iframe of this._iframes.get()) {
+                yield* this._wrapUntaggedNumbers(iframe.contentDocument.body);
+            }
+        }
+    }
+
     postLoadAsync() {
-        runGenerator(this.postProcess(), () => this.postProcessingComplete());
+        runGenerator(this._postLoadWork(), () => this.postProcessingComplete());
     }
 
     postProcessingComplete() {

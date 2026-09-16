@@ -271,6 +271,52 @@ describe("highlightAllTags", () => {
     });
 });
 
+describe("untagged number wrapping", () => {
+    beforeEach(() => jest.useFakeTimers());
+    afterEach(() => {
+        jest.restoreAllMocks();
+        jest.useRealTimers();
+        document.body.innerHTML = "";
+    });
+
+    function appendUntaggedNumbers(doc, count) {
+        for (let i = 0; i < count; i++) {
+            const element = doc.createElement("span");
+            element.textContent = "123";
+            doc.body.appendChild(element);
+        }
+    }
+
+    test("wraps the document across multiple tasks after load in review mode", () => {
+        const { viewer, doc } = makeHighlightViewer(true);
+        appendUntaggedNumbers(doc, 50);
+        // Each clock read advances a millisecond so the walk overruns its
+        // budget after a handful of nodes.
+        let now = 0;
+        jest.spyOn(performance, "now").mockImplementation(() => now++);
+
+        viewer.postLoadAsync();
+
+        expect(doc.querySelectorAll(".review-untagged-number")).toHaveLength(0);
+        jest.advanceTimersToNextTimer();
+        expect(doc.querySelectorAll(".review-untagged-number").length).toBeGreaterThan(0);
+        expect(doc.querySelectorAll(".review-untagged-number").length).toBeLessThan(50);
+
+        jest.runAllTimers();
+        expect(doc.querySelectorAll(".review-untagged-number")).toHaveLength(50);
+    });
+
+    test("does not wrap outside review mode", () => {
+        const { viewer, doc } = makeHighlightViewer(false);
+        appendUntaggedNumbers(doc, 5);
+
+        viewer.postLoadAsync();
+        jest.runAllTimers();
+
+        expect(doc.querySelectorAll(".review-untagged-number")).toHaveLength(0);
+    });
+});
+
 describe("_findOrCreateWrapperNode", () => {
     afterEach(() => {
         document.body.innerHTML = "";

@@ -1,4 +1,5 @@
 const childProcess = require("child_process");
+const crypto = require("crypto");
 const fs = require("fs");
 const http = require("http");
 const os = require("os");
@@ -56,14 +57,19 @@ function armMetadata(arm) {
     if (!fs.existsSync(bundle)) {
         throw new Error(`No built bundle at ${bundle}. Run npm run font and npm run dev.`);
     }
+    const status = gitValue(arm.root, ["status", "--porcelain"]);
     return {
         name: arm.name,
         root: arm.root,
         port: arm.port,
         sha: gitValue(arm.root, ["rev-parse", "HEAD"]),
         branch: gitValue(arm.root, ["branch", "--show-current"]) || null,
-        dirty: gitValue(arm.root, ["status", "--porcelain"]) !== "",
+        dirty: status !== "",
+        status: status ? status.split("\n") : [],
         bundleBytes: fs.statSync(bundle).size,
+        bundleSha256: crypto.createHash("sha256")
+                .update(fs.readFileSync(bundle))
+                .digest("hex"),
     };
 }
 
@@ -296,6 +302,39 @@ function buildSummaries(results) {
     return summaries;
 }
 
+function buildPairedDeltas(results) {
+    const deltas = [];
+    for (const slug of selectedFixtures) {
+        for (let run = 0; run < runs; run++) {
+            const treatment = results.find(
+                (row) => row.slug === slug && row.run === run &&
+                    row.arm === "treatment"
+            );
+            const control = results.find(
+                (row) => row.slug === slug && row.run === run &&
+                    row.arm === "control"
+            );
+            const metrics = stopAtLoader
+                ? ["loaderRemoved"]
+                : [
+                    "loaderRemoved",
+                    "drained",
+                    "p95FrameGap",
+                    "frameGapsOver50",
+                    "maxFrameGap",
+                ];
+            deltas.push({
+                slug,
+                run,
+                treatmentMinusControl: Object.fromEntries(metrics.map(
+                    (metric) => [metric, treatment[metric] - control[metric]]
+                )),
+            });
+        }
+    }
+    return deltas;
+}
+
 async function main() {
     for (const slug of selectedFixtures) {
         fixturePath(slug);
@@ -358,6 +397,7 @@ async function main() {
         chrome,
         arms: metadata,
         results,
+        pairedDeltas: buildPairedDeltas(results),
         summaries: buildSummaries(results),
     };
     fs.mkdirSync(path.dirname(outputPath), { recursive: true });

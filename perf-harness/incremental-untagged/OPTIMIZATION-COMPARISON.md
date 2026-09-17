@@ -6,22 +6,97 @@ Does the optimized synchronous walk make post-load deferral unnecessary?
 
 ## Answer
 
-No. The synchronous optimizations are valuable, but a large blocking walk
-remains on Principal and Pacific. Deferral still removes 3.12 to 4.89 seconds
-from their loader window after controlling for the stack rewrite. It removes
-1.24 seconds on Blackstone.
+The corrected comparison does not resolve the stated decision rule. Deferral
+saves a paired median of 2.44 seconds on Principal and 1.98 seconds on Pacific.
+Those results are below the earlier "several seconds" result, but they are not
+around one second or less. Deferral saves 0.62 seconds on Blackstone.
 
-The isolated deferral arm also finishes the complete drain sooner on all three
-reports. The cost is lower frame cadence while background preparation runs.
-Principal and Pacific move from a p95 frame gap of about 16.7 ms to 50 ms.
+Deferral makes the complete drain 1.29 seconds slower on Principal and 0.74
+seconds slower on Pacific. Their p95 frame gap rises from about 16.7 ms to
+50 ms. The synchronous branch has the better total-work and frame-cadence
+result, but the decision rule needs a threshold for a roughly two-second loader
+saving before either branch moves forward.
 
-Use `perf/optimize-and-defer-untagged-walk` if the product accepts that
-temporary frame-cadence cost in exchange for earlier interaction. Use
-`perf/optimize-untagged-walk` only if avoiding that temporary background
-frame-cadence reduction matters more than removing several seconds from the
-loader.
+## Corrected scheduling comparison
 
-## Arms
+The earlier isolated pair was confounded by the report-body hide and show in
+`8bb09697`. The corrected pair compares `f38bc30f` with its synchronous parent
+`449abd3b`. Both commits include the stack traversal and remove the hide and
+show. Scheduling is the only implementation difference.
+
+Five alternating full-drain runs produced these arm medians. The saving column
+is the median of the five paired control-minus-treatment values.
+
+| Fixture | Synchronous loader | Deferred loader | Paired loader saving | Synchronous drain | Deferred drain | Paired drain saving |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Principal inline | 24,418.1 ms | 21,976.2 ms | 2,441.9 ms | 36,632.7 ms | 38,062.9 ms | -1,288.4 ms |
+| Pacific inline | 15,943.2 ms | 13,941.4 ms | 1,978.5 ms | 22,757.0 ms | 23,518.1 ms | -735.3 ms |
+| Blackstone inline | 6,597.4 ms | 5,980.0 ms | 617.6 ms | 12,185.8 ms | 11,981.9 ms | 215.5 ms |
+
+| Fixture | Arm | p95 frame gap | Frames over 50 ms | Worst frame gap |
+| --- | --- | ---: | ---: | ---: |
+| Principal inline | Synchronous | 16.8 ms | 2 | 1,833.3 ms |
+| Principal inline | Deferred | 50.0 ms | 13 | 1,883.1 ms |
+| Pacific inline | Synchronous | 16.7 ms | 2 | 933.3 ms |
+| Pacific inline | Deferred | 50.0 ms | 8 | 950.0 ms |
+| Blackstone inline | Synchronous | 16.8 ms | 2 | 900.0 ms |
+| Blackstone inline | Deferred | 16.8 ms | 1 | 900.0 ms |
+
+The per-run values below are deferred minus synchronous. Negative timing and
+frame-gap values favor deferral. The retained first Principal run was an
+outlier, with deferral 1.79 seconds slower at loader removal and 5.47 seconds
+slower at drain.
+
+| Fixture | Loader delta by run, ms | Drain delta by run, ms | p95 gap delta by run, ms | Over-50 delta by run | Worst-gap delta by run, ms |
+| --- | --- | --- | --- | --- | --- |
+| Principal inline | +1,793.5, -3,329.5, -2,309.5, -2,441.9, -2,514.3 | +5,466.2, +464.1, +1,208.3, +1,399.3, +1,288.4 | +33.2, +33.2, +33.2, +33.3, +33.2 | +11, +12, +13, +9, +6 | +183.3, +33.1, +33.3, +166.6, +33.3 |
+| Pacific inline | -1,751.6, -1,914.3, -2,066.8, -2,118.8, -1,978.5 | +1,145.1, +728.3, +795.4, +438.6, +735.3 | +33.2, +33.2, +33.3, +33.3, +33.3 | +6, +6, +10, +3, +4 | +33.3, -16.6, +33.4, +83.3, +83.4 |
+| Blackstone inline | -636.1, -600.8, +417.0, -632.4, -617.6 | -242.0, -177.6, +822.3, -256.7, -215.5 | 0.0, +16.4, +0.1, 0.0, +0.1 | -1, -1, -1, -1, -1 | +16.6, +0.1, -16.8, 0.0, -16.7 |
+
+Raw result:
+`results/f38bc30f-vs-449abd3b-full.json`.
+
+## Cost of removing hide and show
+
+Five alternating loader-only runs compare `59413d94` with `bc9c73da`. The
+change saves a paired median of 2.01 seconds on Principal, 1.07 seconds on
+Pacific, and 0.64 seconds on Blackstone.
+
+| Fixture | Hide and show loader | No-hide loader | Paired saving | No-hide-minus-hide delta by run, ms |
+| --- | ---: | ---: | ---: | --- |
+| Principal inline | 26,549.3 ms | 24,578.2 ms | 2,005.7 ms | -260.5, -2,005.7, -1,971.1, -4,560.4, -2,308.2 |
+| Pacific inline | 17,022.7 ms | 15,738.9 ms | 1,074.6 ms | -1,080.5, -1,783.7, -1,074.6, -1,073.8, -726.4 |
+| Blackstone inline | 7,030.9 ms | 6,395.1 ms | 635.8 ms | -1,524.1, -635.8, -553.7, -549.7, -807.4 |
+
+Raw result:
+`results/59413d94-vs-bc9c73da-loader.json`.
+
+The optional loader-only comparison against original control `4146ac99` gives
+paired median savings of 7.50 seconds on Principal, 4.95 seconds on Pacific,
+and 1.59 seconds on Blackstone. Its per-run no-hide-minus-control deltas are:
+
+- Principal: -3,252.0, -7,348.9, -8,045.1, -7,498.8, and -7,629.7 ms.
+- Pacific: -4,624.9, -4,659.9, -4,988.9, -5,060.4, and -4,950.5 ms.
+- Blackstone: -1,557.0, -1,585.1, -1,656.4, -1,613.2, and -1,575.4 ms.
+
+Raw result:
+`results/59413d94-vs-4146ac99-loader.json`.
+
+Every measured checkout had a clean Git status after its build. The result
+metadata now saves the full status output and bundle SHA-256:
+
+| Commit | Bundle SHA-256 |
+| --- | --- |
+| `f38bc30f` | `6cb820d4d267d28b71a367b9511e85bbbd00e8be68248c43d685f3f2bebcf764` |
+| `449abd3b` | `915b35a2294730c2bf149bb882feb2535f09e4c16bde4588715e2e0b20f70f51` |
+| `59413d94` | `41ff8359615284fc03b7a3763d2db431372f92cd9c2bf4ee9f0972931f97c025` |
+| `bc9c73da` | `8645b1a2e50d5c72c19c4279fdd3c24eba549a904a1d8b5fc09ba3b1b3b64d23` |
+| `4146ac99` | `85b6ab85ef888652e4558a287e5cce2d45dcb82e6ce7cb3d00b6150460ef1d8a` |
+
+The sections below record the earlier, confounded comparisons. Do not use
+their deferral conclusion.
+
+## Earlier arms
 
 | Arm | Commit | Contents |
 | --- | --- | --- |
@@ -113,15 +188,7 @@ Raw result:
 The first run was retained. Comparisons are same-session pairs. Do not combine
 absolute timings from separate pair sessions to create a new delta.
 
-## Recommendation
+## Superseded recommendation
 
-Keep deferral. Optimization alone cuts the walk substantially, but the isolated
-deferral savings remain far above the campaign floors on every measured report.
-
-The open product decision is no longer whether deferral has a measurable
-startup benefit. It does. The remaining question is whether a temporary 33 to
-50 ms p95 frame gap during background preparation is acceptable.
-
-Before opening an upstream pull request, rebase the chosen branch onto current
-upstream `master` and rerun the isolated pair. These branches use fork master
-`4146ac99` as their base.
+The earlier recommendation was to keep deferral. The corrected comparison
+above replaces that recommendation.

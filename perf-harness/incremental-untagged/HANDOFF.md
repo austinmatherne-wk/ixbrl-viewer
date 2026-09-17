@@ -7,9 +7,10 @@ The original treatment in this document has been superseded by
 `perf/optimize-and-defer-untagged-walk`.
 
 See `OPTIMIZATION-COMPARISON.md` for the five-run comparison. The result keeps
-deferral. After controlling for the stack rewrite, it still removes 3.12 to
-4.89 seconds from Principal and Pacific loader time and 1.24 seconds from
-Blackstone.
+the implementation decision open. The corrected scheduling-only pair removes a
+paired median of 2.44 seconds from Principal loader time, 1.98 seconds from
+Pacific, and 0.62 seconds from Blackstone. It makes the full drain 1.29 seconds
+slower on Principal and 0.74 seconds slower on Pacific.
 
 ## Purpose
 
@@ -161,7 +162,8 @@ RUNS=5 \
 node perf-harness/incremental-untagged/measure.js
 ```
 
-The runner writes raw runs, environment metadata, and reduced summaries to
+The runner writes raw runs, paired deltas, environment metadata, checkout
+status, bundle SHA-256, and reduced summaries to
 `perf-harness/incremental-untagged/out/` unless `OUT` is set. That directory is
 ignored.
 

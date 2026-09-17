@@ -1,0 +1,1070 @@
+{
+  "stamp": "2026-09-16T23-41-31-796Z",
+  "runs": 5,
+  "stopAtLoader": false,
+  "fixtures": [
+    "principal--inline",
+    "pacific--inline",
+    "blackstone--inline"
+  ],
+  "config": {
+    "review": true,
+    "searchOnStartup": true,
+    "highlightFactsOnStartup": true
+  },
+  "machine": {
+    "platform": "darwin",
+    "arch": "arm64",
+    "cpus": 10,
+    "model": "Apple M1 Max",
+    "totalMemBytes": 68719476736
+  },
+  "chrome": "Chrome/153.0.8010.48",
+  "arms": [
+    {
+      "name": "treatment",
+      "root": "/tmp/ixv-arm-f38bc30f",
+      "port": 8920,
+      "sha": "f38bc30f8656459b10ecfca8c9cc8cc10ff405b8",
+      "branch": null,
+      "dirty": false,
+      "status": [],
+      "bundleBytes": 5966679,
+      "bundleSha256": "6cb820d4d267d28b71a367b9511e85bbbd00e8be68248c43d685f3f2bebcf764"
+    },
+    {
+      "name": "control",
+      "root": "/tmp/ixv-arm-449abd3b",
+      "port": 8921,
+      "sha": "449abd3b982ba8d9d606cfa511062fec9529b9ba",
+      "branch": null,
+      "dirty": false,
+      "status": [],
+      "bundleBytes": 5965313,
+      "bundleSha256": "915b35a2294730c2bf149bb882feb2535f09e4c16bde4588715e2e0b20f70f51"
+    }
+  ],
+  "results": [
+    {
+      "arm": "treatment",
+      "slug": "principal--inline",
+      "run": 0,
+      "loaderRemoved": 26241.20000000298,
+      "loaderRemovedFrame": 26271.3,
+      "drained": 41919.5,
+      "drainedFrame": 41953.9,
+      "drainGap": 15678.29999999702,
+      "maxFrameGap": 1883.300000000003,
+      "p95FrameGap": 50,
+      "frameGapsOver50": 13,
+      "clickHandler": 7.5,
+      "clickWall": 12.729374999995343
+    },
+    {
+      "arm": "control",
+      "slug": "principal--inline",
+      "run": 0,
+      "loaderRemoved": 24447.70000000298,
+      "loaderRemovedFrame": 24455.9,
+      "drained": 36453.29999999702,
+      "drainedFrame": 36472.1,
+      "drainGap": 12005.59999999404,
+      "maxFrameGap": 1700,
+      "p95FrameGap": 16.799999999995634,
+      "frameGapsOver50": 2,
+      "clickHandler": 10.600000008940697,
+      "clickWall": 15.515583999993396
+    },
+    {
+      "arm": "control",
+      "slug": "principal--inline",
+      "run": 1,
+      "loaderRemoved": 25375.80000001192,
+      "loaderRemovedFrame": 25389,
+      "drained": 37813.5,
+      "drainedFrame": 37838.5,
+      "drainGap": 12437.699999988079,
+      "maxFrameGap": 1850,
+      "p95FrameGap": 16.799999999995634,
+      "frameGapsOver50": 2,
+      "clickHandler": 10.700000002980232,
+      "clickWall": 12.219624999997905
+    },
+    {
+      "arm": "treatment",
+      "slug": "principal--inline",
+      "run": 1,
+      "loaderRemoved": 22046.29999999702,
+      "loaderRemovedFrame": 22074,
+      "drained": 38277.59999999404,
+      "drainedFrame": 38306.6,
+      "drainGap": 16231.29999999702,
+      "maxFrameGap": 1883.0999999999985,
+      "p95FrameGap": 50,
+      "frameGapsOver50": 14,
+      "clickHandler": 7.5999999940395355,
+      "clickWall": 16.520374999992782
+    },
+    {
+      "arm": "treatment",
+      "slug": "principal--inline",
+      "run": 2,
+      "loaderRemoved": 21961.09999999404,
+      "loaderRemovedFrame": 21974.7,
+      "drained": 37841,
+      "drainedFrame": 37874,
+      "drainGap": 15879.90000000596,
+      "maxFrameGap": 1883.2999999999956,
+      "p95FrameGap": 50,
+      "frameGapsOver50": 15,
+      "clickHandler": 7.9000000059604645,
+      "clickWall": 13.132207999995444
+    },
+    {
+      "arm": "control",
+      "slug": "principal--inline",
+      "run": 2,
+      "loaderRemoved": 24270.60000000894,
+      "loaderRemovedFrame": 24288.7,
+      "drained": 36632.70000000298,
+      "drainedFrame": 36654.9,
+      "drainGap": 12362.09999999404,
+      "maxFrameGap": 1850,
+      "p95FrameGap": 16.799999999999272,
+      "frameGapsOver50": 2,
+      "clickHandler": 10.800000011920929,
+      "clickWall": 15.634665999998106
+    },
+    {
+      "arm": "control",
+      "slug": "principal--inline",
+      "run": 3,
+      "loaderRemoved": 24418.10000000894,
+      "loaderRemovedFrame": 24424.4,
+      "drained": 36663.60000000894,
+      "drainedFrame": 36690.6,
+      "drainGap": 12245.5,
+      "maxFrameGap": 1700,
+      "p95FrameGap": 16.700000000004366,
+      "frameGapsOver50": 2,
+      "clickHandler": 10.700000002980232,
+      "clickWall": 11.53887499999837
+    },
+    {
+      "arm": "treatment",
+      "slug": "principal--inline",
+      "run": 3,
+      "loaderRemoved": 21976.20000000298,
+      "loaderRemovedFrame": 21991.5,
+      "drained": 38062.90000000596,
+      "drainedFrame": 38090.9,
+      "drainGap": 16086.70000000298,
+      "maxFrameGap": 1866.5999999999985,
+      "p95FrameGap": 50,
+      "frameGapsOver50": 11,
+      "clickHandler": 7.5,
+      "clickWall": 16.38891700003296
+    },
+    {
+      "arm": "treatment",
+      "slug": "principal--inline",
+      "run": 4,
+      "loaderRemoved": 21778.40000000596,
+      "loaderRemovedFrame": 21791.8,
+      "drained": 37874.5,
+      "drainedFrame": 37907.8,
+      "drainGap": 16096.09999999404,
+      "maxFrameGap": 1866.5999999999985,
+      "p95FrameGap": 50,
+      "frameGapsOver50": 8,
+      "clickHandler": 7.799999997019768,
+      "clickWall": 16.929082999995444
+    },
+    {
+      "arm": "control",
+      "slug": "principal--inline",
+      "run": 4,
+      "loaderRemoved": 24292.70000000298,
+      "loaderRemovedFrame": 24306.9,
+      "drained": 36586.10000000894,
+      "drainedFrame": 36623.1,
+      "drainGap": 12293.40000000596,
+      "maxFrameGap": 1833.2999999999956,
+      "p95FrameGap": 16.799999999999272,
+      "frameGapsOver50": 2,
+      "clickHandler": 10.399999991059303,
+      "clickWall": 11.035207999986596
+    },
+    {
+      "arm": "treatment",
+      "slug": "pacific--inline",
+      "run": 0,
+      "loaderRemoved": 14061.09999999404,
+      "loaderRemovedFrame": 14074.3,
+      "drained": 23740.29999999702,
+      "drainedFrame": 23773.9,
+      "drainGap": 9679.20000000298,
+      "maxFrameGap": 983.2999999999993,
+      "p95FrameGap": 50,
+      "frameGapsOver50": 8,
+      "clickHandler": 5.5,
+      "clickWall": 10.315707999980077
+    },
+    {
+      "arm": "control",
+      "slug": "pacific--inline",
+      "run": 0,
+      "loaderRemoved": 15812.70000000298,
+      "loaderRemovedFrame": 15821.3,
+      "drained": 22595.20000000298,
+      "drainedFrame": 22621,
+      "drainGap": 6782.5,
+      "maxFrameGap": 950,
+      "p95FrameGap": 16.799999999999272,
+      "frameGapsOver50": 2,
+      "clickHandler": 7.399999991059303,
+      "clickWall": 8.326999999990221
+    },
+    {
+      "arm": "control",
+      "slug": "pacific--inline",
+      "run": 1,
+      "loaderRemoved": 15943.20000000298,
+      "loaderRemovedFrame": 15956.5,
+      "drained": 22789.79999999702,
+      "drainedFrame": 22822.9,
+      "drainGap": 6846.5999999940395,
+      "maxFrameGap": 966.5999999999985,
+      "p95FrameGap": 16.799999999999272,
+      "frameGapsOver50": 2,
+      "clickHandler": 7.5,
+      "clickWall": 8.617625000013504
+    },
+    {
+      "arm": "treatment",
+      "slug": "pacific--inline",
+      "run": 1,
+      "loaderRemoved": 14028.89999999106,
+      "loaderRemovedFrame": 14041.3,
+      "drained": 23518.09999999404,
+      "drainedFrame": 23540.9,
+      "drainGap": 9489.20000000298,
+      "maxFrameGap": 950,
+      "p95FrameGap": 50,
+      "frameGapsOver50": 8,
+      "clickHandler": 5.799999997019768,
+      "clickWall": 15.161834000027739
+    },
+    {
+      "arm": "treatment",
+      "slug": "pacific--inline",
+      "run": 2,
+      "loaderRemoved": 13913.20000000298,
+      "loaderRemovedFrame": 13923.7,
+      "drained": 23630.60000000894,
+      "drainedFrame": 23656.7,
+      "drainGap": 9717.40000000596,
+      "maxFrameGap": 966.7000000000007,
+      "p95FrameGap": 50,
+      "frameGapsOver50": 12,
+      "clickHandler": 5.5,
+      "clickWall": 10.519124999991618
+    },
+    {
+      "arm": "control",
+      "slug": "pacific--inline",
+      "run": 2,
+      "loaderRemoved": 15980,
+      "loaderRemovedFrame": 15990.3,
+      "drained": 22835.20000000298,
+      "drainedFrame": 22856.7,
+      "drainGap": 6855.20000000298,
+      "maxFrameGap": 933.2999999999993,
+      "p95FrameGap": 16.700000000000728,
+      "frameGapsOver50": 2,
+      "clickHandler": 7.5,
+      "clickWall": 9.0040840000147
+    },
+    {
+      "arm": "control",
+      "slug": "pacific--inline",
+      "run": 3,
+      "loaderRemoved": 15976.20000000298,
+      "loaderRemovedFrame": 15992.1,
+      "drained": 22757,
+      "drainedFrame": 22791.7,
+      "drainGap": 6780.79999999702,
+      "maxFrameGap": 866.7000000000007,
+      "p95FrameGap": 16.700000000000728,
+      "frameGapsOver50": 2,
+      "clickHandler": 8,
+      "clickWall": 8.87258299998939
+    },
+    {
+      "arm": "treatment",
+      "slug": "pacific--inline",
+      "run": 3,
+      "loaderRemoved": 13857.40000000596,
+      "loaderRemovedFrame": 13874.1,
+      "drained": 23195.60000000894,
+      "drainedFrame": 23223.8,
+      "drainGap": 9338.20000000298,
+      "maxFrameGap": 950,
+      "p95FrameGap": 50,
+      "frameGapsOver50": 5,
+      "clickHandler": 5.5,
+      "clickWall": 10.735375000047497
+    },
+    {
+      "arm": "treatment",
+      "slug": "pacific--inline",
+      "run": 4,
+      "loaderRemoved": 13941.39999999106,
+      "loaderRemovedFrame": 13949.8,
+      "drained": 23354.79999999702,
+      "drainedFrame": 23382.7,
+      "drainGap": 9413.40000000596,
+      "maxFrameGap": 933.3000000000029,
+      "p95FrameGap": 50,
+      "frameGapsOver50": 6,
+      "clickHandler": 5.5999999940395355,
+      "clickWall": 10.609208000008948
+    },
+    {
+      "arm": "control",
+      "slug": "pacific--inline",
+      "run": 4,
+      "loaderRemoved": 15919.89999999106,
+      "loaderRemovedFrame": 15940,
+      "drained": 22619.5,
+      "drainedFrame": 22639.7,
+      "drainGap": 6699.600000008941,
+      "maxFrameGap": 849.8999999999978,
+      "p95FrameGap": 16.700000000000728,
+      "frameGapsOver50": 2,
+      "clickHandler": 7.5,
+      "clickWall": 8.340583999990486
+    },
+    {
+      "arm": "treatment",
+      "slug": "blackstone--inline",
+      "run": 0,
+      "loaderRemoved": 5945.399999991059,
+      "loaderRemovedFrame": 5959.1,
+      "drained": 11927.09999999404,
+      "drainedFrame": 11958.8,
+      "drainGap": 5981.70000000298,
+      "maxFrameGap": 916.6000000000004,
+      "p95FrameGap": 16.80000000000109,
+      "frameGapsOver50": 1,
+      "clickHandler": 3.3999999910593033,
+      "clickWall": 4.163916999939829
+    },
+    {
+      "arm": "control",
+      "slug": "blackstone--inline",
+      "run": 0,
+      "loaderRemoved": 6581.5,
+      "loaderRemovedFrame": 6593.9,
+      "drained": 12169.10000000894,
+      "drainedFrame": 12193.7,
+      "drainGap": 5587.600000008941,
+      "maxFrameGap": 900,
+      "p95FrameGap": 16.799999999999272,
+      "frameGapsOver50": 2,
+      "clickHandler": 3.9000000059604645,
+      "clickWall": 4.705916999955662
+    },
+    {
+      "arm": "control",
+      "slug": "blackstone--inline",
+      "run": 1,
+      "loaderRemoved": 6565.29999999702,
+      "loaderRemovedFrame": 6576.5,
+      "drained": 12161.59999999404,
+      "drainedFrame": 12193,
+      "drainGap": 5596.29999999702,
+      "maxFrameGap": 899.8999999999996,
+      "p95FrameGap": 16.799999999999272,
+      "frameGapsOver50": 2,
+      "clickHandler": 3.9000000059604645,
+      "clickWall": 4.573417000006884
+    },
+    {
+      "arm": "treatment",
+      "slug": "blackstone--inline",
+      "run": 1,
+      "loaderRemoved": 5964.5,
+      "loaderRemovedFrame": 5977,
+      "drained": 11984,
+      "drainedFrame": 12010.1,
+      "drainGap": 6019.5,
+      "maxFrameGap": 900,
+      "p95FrameGap": 33.19999999999982,
+      "frameGapsOver50": 1,
+      "clickHandler": 3.5,
+      "clickWall": 4.198166999965906
+    },
+    {
+      "arm": "treatment",
+      "slug": "blackstone--inline",
+      "run": 2,
+      "loaderRemoved": 7014.4000000059605,
+      "loaderRemovedFrame": 7028,
+      "drained": 13008.10000000894,
+      "drainedFrame": 13044.5,
+      "drainGap": 5993.70000000298,
+      "maxFrameGap": 883.1999999999989,
+      "p95FrameGap": 16.80000000000109,
+      "frameGapsOver50": 1,
+      "clickHandler": 3.5,
+      "clickWall": 4.360958000062965
+    },
+    {
+      "arm": "control",
+      "slug": "blackstone--inline",
+      "run": 2,
+      "loaderRemoved": 6597.399999991059,
+      "loaderRemovedFrame": 6608.6,
+      "drained": 12185.79999999702,
+      "drainedFrame": 12208.3,
+      "drainGap": 5588.4000000059605,
+      "maxFrameGap": 900,
+      "p95FrameGap": 16.700000000000728,
+      "frameGapsOver50": 2,
+      "clickHandler": 3.7999999970197678,
+      "clickWall": 4.446709000039846
+    },
+    {
+      "arm": "control",
+      "slug": "blackstone--inline",
+      "run": 3,
+      "loaderRemoved": 6612.4000000059605,
+      "loaderRemovedFrame": 6625,
+      "drained": 12217.90000000596,
+      "drainedFrame": 12241.4,
+      "drainGap": 5605.5,
+      "maxFrameGap": 899.8999999999996,
+      "p95FrameGap": 16.800000000000182,
+      "frameGapsOver50": 2,
+      "clickHandler": 3.9000000059604645,
+      "clickWall": 4.770541000063531
+    },
+    {
+      "arm": "treatment",
+      "slug": "blackstone--inline",
+      "run": 3,
+      "loaderRemoved": 5980,
+      "loaderRemovedFrame": 5991.5,
+      "drained": 11961.20000000298,
+      "drainedFrame": 11991.3,
+      "drainGap": 5981.20000000298,
+      "maxFrameGap": 899.8999999999996,
+      "p95FrameGap": 16.80000000000109,
+      "frameGapsOver50": 1,
+      "clickHandler": 3.2999999970197678,
+      "clickWall": 6.271000000066124
+    },
+    {
+      "arm": "treatment",
+      "slug": "blackstone--inline",
+      "run": 4,
+      "loaderRemoved": 5981.100000008941,
+      "loaderRemovedFrame": 5994.1,
+      "drained": 11981.90000000596,
+      "drainedFrame": 12010.5,
+      "drainGap": 6000.79999999702,
+      "maxFrameGap": 900,
+      "p95FrameGap": 16.80000000000109,
+      "frameGapsOver50": 1,
+      "clickHandler": 3.300000011920929,
+      "clickWall": 6.866374999983236
+    },
+    {
+      "arm": "control",
+      "slug": "blackstone--inline",
+      "run": 4,
+      "loaderRemoved": 6598.699999988079,
+      "loaderRemovedFrame": 6610.6,
+      "drained": 12197.39999999106,
+      "drainedFrame": 12227,
+      "drainGap": 5598.70000000298,
+      "maxFrameGap": 916.6999999999989,
+      "p95FrameGap": 16.700000000000728,
+      "frameGapsOver50": 2,
+      "clickHandler": 3.7000000029802322,
+      "clickWall": 4.269332999945618
+    }
+  ],
+  "summaries": [
+    {
+      "slug": "principal--inline",
+      "arm": "treatment",
+      "loaderRemoved": {
+        "median": 21976.20000000298,
+        "min": 21778.40000000596,
+        "max": 26241.20000000298,
+        "spread": 4462.79999999702,
+        "n": 5
+      },
+      "loaderRemovedFrame": {
+        "median": 21991.5,
+        "min": 21791.8,
+        "max": 26271.3,
+        "spread": 4479.5,
+        "n": 5
+      },
+      "drained": {
+        "median": 38062.90000000596,
+        "min": 37841,
+        "max": 41919.5,
+        "spread": 4078.5,
+        "n": 5
+      },
+      "drainGap": {
+        "median": 16086.70000000298,
+        "min": 15678.29999999702,
+        "max": 16231.29999999702,
+        "spread": 553,
+        "n": 5
+      },
+      "maxFrameGap": {
+        "median": 1883.0999999999985,
+        "min": 1866.5999999999985,
+        "max": 1883.300000000003,
+        "spread": 16.700000000004366,
+        "n": 5
+      },
+      "p95FrameGap": {
+        "median": 50,
+        "min": 50,
+        "max": 50,
+        "spread": 0,
+        "n": 5
+      },
+      "frameGapsOver50": {
+        "median": 13,
+        "min": 8,
+        "max": 15,
+        "spread": 7,
+        "n": 5
+      },
+      "clickHandler": {
+        "median": 7.5999999940395355,
+        "min": 7.5,
+        "max": 7.9000000059604645,
+        "spread": 0.4000000059604645,
+        "n": 5
+      },
+      "clickWall": {
+        "median": 16.38891700003296,
+        "min": 12.729374999995343,
+        "max": 16.929082999995444,
+        "spread": 4.199708000000101,
+        "n": 5
+      }
+    },
+    {
+      "slug": "principal--inline",
+      "arm": "control",
+      "loaderRemoved": {
+        "median": 24418.10000000894,
+        "min": 24270.60000000894,
+        "max": 25375.80000001192,
+        "spread": 1105.2000000029802,
+        "n": 5
+      },
+      "loaderRemovedFrame": {
+        "median": 24424.4,
+        "min": 24288.7,
+        "max": 25389,
+        "spread": 1100.2999999999993,
+        "n": 5
+      },
+      "drained": {
+        "median": 36632.70000000298,
+        "min": 36453.29999999702,
+        "max": 37813.5,
+        "spread": 1360.2000000029802,
+        "n": 5
+      },
+      "drainGap": {
+        "median": 12293.40000000596,
+        "min": 12005.59999999404,
+        "max": 12437.699999988079,
+        "spread": 432.09999999403954,
+        "n": 5
+      },
+      "maxFrameGap": {
+        "median": 1833.2999999999956,
+        "min": 1700,
+        "max": 1850,
+        "spread": 150,
+        "n": 5
+      },
+      "p95FrameGap": {
+        "median": 16.799999999995634,
+        "min": 16.700000000004366,
+        "max": 16.799999999999272,
+        "spread": 0.09999999999490683,
+        "n": 5
+      },
+      "frameGapsOver50": {
+        "median": 2,
+        "min": 2,
+        "max": 2,
+        "spread": 0,
+        "n": 5
+      },
+      "clickHandler": {
+        "median": 10.700000002980232,
+        "min": 10.399999991059303,
+        "max": 10.800000011920929,
+        "spread": 0.40000002086162567,
+        "n": 5
+      },
+      "clickWall": {
+        "median": 12.219624999997905,
+        "min": 11.035207999986596,
+        "max": 15.634665999998106,
+        "spread": 4.599458000011509,
+        "n": 5
+      }
+    },
+    {
+      "slug": "pacific--inline",
+      "arm": "treatment",
+      "loaderRemoved": {
+        "median": 13941.39999999106,
+        "min": 13857.40000000596,
+        "max": 14061.09999999404,
+        "spread": 203.69999998807907,
+        "n": 5
+      },
+      "loaderRemovedFrame": {
+        "median": 13949.8,
+        "min": 13874.1,
+        "max": 14074.3,
+        "spread": 200.1999999999989,
+        "n": 5
+      },
+      "drained": {
+        "median": 23518.09999999404,
+        "min": 23195.60000000894,
+        "max": 23740.29999999702,
+        "spread": 544.6999999880791,
+        "n": 5
+      },
+      "drainGap": {
+        "median": 9489.20000000298,
+        "min": 9338.20000000298,
+        "max": 9717.40000000596,
+        "spread": 379.20000000298023,
+        "n": 5
+      },
+      "maxFrameGap": {
+        "median": 950,
+        "min": 933.3000000000029,
+        "max": 983.2999999999993,
+        "spread": 49.99999999999636,
+        "n": 5
+      },
+      "p95FrameGap": {
+        "median": 50,
+        "min": 50,
+        "max": 50,
+        "spread": 0,
+        "n": 5
+      },
+      "frameGapsOver50": {
+        "median": 8,
+        "min": 5,
+        "max": 12,
+        "spread": 7,
+        "n": 5
+      },
+      "clickHandler": {
+        "median": 5.5,
+        "min": 5.5,
+        "max": 5.799999997019768,
+        "spread": 0.29999999701976776,
+        "n": 5
+      },
+      "clickWall": {
+        "median": 10.609208000008948,
+        "min": 10.315707999980077,
+        "max": 15.161834000027739,
+        "spread": 4.846126000047661,
+        "n": 5
+      }
+    },
+    {
+      "slug": "pacific--inline",
+      "arm": "control",
+      "loaderRemoved": {
+        "median": 15943.20000000298,
+        "min": 15812.70000000298,
+        "max": 15980,
+        "spread": 167.29999999701977,
+        "n": 5
+      },
+      "loaderRemovedFrame": {
+        "median": 15956.5,
+        "min": 15821.3,
+        "max": 15992.1,
+        "spread": 170.8000000000011,
+        "n": 5
+      },
+      "drained": {
+        "median": 22757,
+        "min": 22595.20000000298,
+        "max": 22835.20000000298,
+        "spread": 240,
+        "n": 5
+      },
+      "drainGap": {
+        "median": 6782.5,
+        "min": 6699.600000008941,
+        "max": 6855.20000000298,
+        "spread": 155.59999999403954,
+        "n": 5
+      },
+      "maxFrameGap": {
+        "median": 933.2999999999993,
+        "min": 849.8999999999978,
+        "max": 966.5999999999985,
+        "spread": 116.70000000000073,
+        "n": 5
+      },
+      "p95FrameGap": {
+        "median": 16.700000000000728,
+        "min": 16.700000000000728,
+        "max": 16.799999999999272,
+        "spread": 0.09999999999854481,
+        "n": 5
+      },
+      "frameGapsOver50": {
+        "median": 2,
+        "min": 2,
+        "max": 2,
+        "spread": 0,
+        "n": 5
+      },
+      "clickHandler": {
+        "median": 7.5,
+        "min": 7.399999991059303,
+        "max": 8,
+        "spread": 0.6000000089406967,
+        "n": 5
+      },
+      "clickWall": {
+        "median": 8.617625000013504,
+        "min": 8.326999999990221,
+        "max": 9.0040840000147,
+        "spread": 0.6770840000244789,
+        "n": 5
+      }
+    },
+    {
+      "slug": "blackstone--inline",
+      "arm": "treatment",
+      "loaderRemoved": {
+        "median": 5980,
+        "min": 5945.399999991059,
+        "max": 7014.4000000059605,
+        "spread": 1069.0000000149012,
+        "n": 5
+      },
+      "loaderRemovedFrame": {
+        "median": 5991.5,
+        "min": 5959.1,
+        "max": 7028,
+        "spread": 1068.8999999999996,
+        "n": 5
+      },
+      "drained": {
+        "median": 11981.90000000596,
+        "min": 11927.09999999404,
+        "max": 13008.10000000894,
+        "spread": 1081.0000000149012,
+        "n": 5
+      },
+      "drainGap": {
+        "median": 5993.70000000298,
+        "min": 5981.20000000298,
+        "max": 6019.5,
+        "spread": 38.29999999701977,
+        "n": 5
+      },
+      "maxFrameGap": {
+        "median": 900,
+        "min": 883.1999999999989,
+        "max": 916.6000000000004,
+        "spread": 33.400000000001455,
+        "n": 5
+      },
+      "p95FrameGap": {
+        "median": 16.80000000000109,
+        "min": 16.80000000000109,
+        "max": 33.19999999999982,
+        "spread": 16.399999999998727,
+        "n": 5
+      },
+      "frameGapsOver50": {
+        "median": 1,
+        "min": 1,
+        "max": 1,
+        "spread": 0,
+        "n": 5
+      },
+      "clickHandler": {
+        "median": 3.3999999910593033,
+        "min": 3.2999999970197678,
+        "max": 3.5,
+        "spread": 0.20000000298023224,
+        "n": 5
+      },
+      "clickWall": {
+        "median": 4.360958000062965,
+        "min": 4.163916999939829,
+        "max": 6.866374999983236,
+        "spread": 2.702458000043407,
+        "n": 5
+      }
+    },
+    {
+      "slug": "blackstone--inline",
+      "arm": "control",
+      "loaderRemoved": {
+        "median": 6597.399999991059,
+        "min": 6565.29999999702,
+        "max": 6612.4000000059605,
+        "spread": 47.1000000089407,
+        "n": 5
+      },
+      "loaderRemovedFrame": {
+        "median": 6608.6,
+        "min": 6576.5,
+        "max": 6625,
+        "spread": 48.5,
+        "n": 5
+      },
+      "drained": {
+        "median": 12185.79999999702,
+        "min": 12161.59999999404,
+        "max": 12217.90000000596,
+        "spread": 56.30000001192093,
+        "n": 5
+      },
+      "drainGap": {
+        "median": 5596.29999999702,
+        "min": 5587.600000008941,
+        "max": 5605.5,
+        "spread": 17.899999991059303,
+        "n": 5
+      },
+      "maxFrameGap": {
+        "median": 900,
+        "min": 899.8999999999996,
+        "max": 916.6999999999989,
+        "spread": 16.799999999999272,
+        "n": 5
+      },
+      "p95FrameGap": {
+        "median": 16.799999999999272,
+        "min": 16.700000000000728,
+        "max": 16.800000000000182,
+        "spread": 0.0999999999994543,
+        "n": 5
+      },
+      "frameGapsOver50": {
+        "median": 2,
+        "min": 2,
+        "max": 2,
+        "spread": 0,
+        "n": 5
+      },
+      "clickHandler": {
+        "median": 3.9000000059604645,
+        "min": 3.7000000029802322,
+        "max": 3.9000000059604645,
+        "spread": 0.20000000298023224,
+        "n": 5
+      },
+      "clickWall": {
+        "median": 4.573417000006884,
+        "min": 4.269332999945618,
+        "max": 4.770541000063531,
+        "spread": 0.5012080001179129,
+        "n": 5
+      }
+    }
+  ],
+  "pairedDeltas": [
+    {
+      "slug": "principal--inline",
+      "run": 0,
+      "treatmentMinusControl": {
+        "loaderRemoved": 1793.5,
+        "drained": 5466.20000000298,
+        "p95FrameGap": 33.200000000004366,
+        "frameGapsOver50": 11,
+        "maxFrameGap": 183.3000000000029
+      }
+    },
+    {
+      "slug": "principal--inline",
+      "run": 1,
+      "treatmentMinusControl": {
+        "loaderRemoved": -3329.500000014901,
+        "drained": 464.09999999403954,
+        "p95FrameGap": 33.200000000004366,
+        "frameGapsOver50": 12,
+        "maxFrameGap": 33.099999999998545
+      }
+    },
+    {
+      "slug": "principal--inline",
+      "run": 2,
+      "treatmentMinusControl": {
+        "loaderRemoved": -2309.500000014901,
+        "drained": 1208.2999999970198,
+        "p95FrameGap": 33.20000000000073,
+        "frameGapsOver50": 13,
+        "maxFrameGap": 33.299999999995634
+      }
+    },
+    {
+      "slug": "principal--inline",
+      "run": 3,
+      "treatmentMinusControl": {
+        "loaderRemoved": -2441.9000000059605,
+        "drained": 1399.2999999970198,
+        "p95FrameGap": 33.299999999995634,
+        "frameGapsOver50": 9,
+        "maxFrameGap": 166.59999999999854
+      }
+    },
+    {
+      "slug": "principal--inline",
+      "run": 4,
+      "treatmentMinusControl": {
+        "loaderRemoved": -2514.2999999970198,
+        "drained": 1288.3999999910593,
+        "p95FrameGap": 33.20000000000073,
+        "frameGapsOver50": 6,
+        "maxFrameGap": 33.30000000000291
+      }
+    },
+    {
+      "slug": "pacific--inline",
+      "run": 0,
+      "treatmentMinusControl": {
+        "loaderRemoved": -1751.6000000089407,
+        "drained": 1145.0999999940395,
+        "p95FrameGap": 33.20000000000073,
+        "frameGapsOver50": 6,
+        "maxFrameGap": 33.29999999999927
+      }
+    },
+    {
+      "slug": "pacific--inline",
+      "run": 1,
+      "treatmentMinusControl": {
+        "loaderRemoved": -1914.300000011921,
+        "drained": 728.2999999970198,
+        "p95FrameGap": 33.20000000000073,
+        "frameGapsOver50": 6,
+        "maxFrameGap": -16.599999999998545
+      }
+    },
+    {
+      "slug": "pacific--inline",
+      "run": 2,
+      "treatmentMinusControl": {
+        "loaderRemoved": -2066.7999999970198,
+        "drained": 795.4000000059605,
+        "p95FrameGap": 33.29999999999927,
+        "frameGapsOver50": 10,
+        "maxFrameGap": 33.400000000001455
+      }
+    },
+    {
+      "slug": "pacific--inline",
+      "run": 3,
+      "treatmentMinusControl": {
+        "loaderRemoved": -2118.7999999970198,
+        "drained": 438.6000000089407,
+        "p95FrameGap": 33.29999999999927,
+        "frameGapsOver50": 3,
+        "maxFrameGap": 83.29999999999927
+      }
+    },
+    {
+      "slug": "pacific--inline",
+      "run": 4,
+      "treatmentMinusControl": {
+        "loaderRemoved": -1978.5,
+        "drained": 735.2999999970198,
+        "p95FrameGap": 33.29999999999927,
+        "frameGapsOver50": 4,
+        "maxFrameGap": 83.4000000000051
+      }
+    },
+    {
+      "slug": "blackstone--inline",
+      "run": 0,
+      "treatmentMinusControl": {
+        "loaderRemoved": -636.1000000089407,
+        "drained": -242.00000001490116,
+        "p95FrameGap": 1.8189894035458565e-12,
+        "frameGapsOver50": -1,
+        "maxFrameGap": 16.600000000000364
+      }
+    },
+    {
+      "slug": "blackstone--inline",
+      "run": 1,
+      "treatmentMinusControl": {
+        "loaderRemoved": -600.7999999970198,
+        "drained": -177.59999999403954,
+        "p95FrameGap": 16.400000000000546,
+        "frameGapsOver50": -1,
+        "maxFrameGap": 0.1000000000003638
+      }
+    },
+    {
+      "slug": "blackstone--inline",
+      "run": 2,
+      "treatmentMinusControl": {
+        "loaderRemoved": 417.00000001490116,
+        "drained": 822.3000000119209,
+        "p95FrameGap": 0.1000000000003638,
+        "frameGapsOver50": -1,
+        "maxFrameGap": -16.80000000000109
+      }
+    },
+    {
+      "slug": "blackstone--inline",
+      "run": 3,
+      "treatmentMinusControl": {
+        "loaderRemoved": -632.4000000059605,
+        "drained": -256.70000000298023,
+        "p95FrameGap": 9.094947017729282e-13,
+        "frameGapsOver50": -1,
+        "maxFrameGap": 0
+      }
+    },
+    {
+      "slug": "blackstone--inline",
+      "run": 4,
+      "treatmentMinusControl": {
+        "loaderRemoved": -617.5999999791384,
+        "drained": -215.49999998509884,
+        "p95FrameGap": 0.1000000000003638,
+        "frameGapsOver50": -1,
+        "maxFrameGap": -16.69999999999891
+      }
+    }
+  ]
+}

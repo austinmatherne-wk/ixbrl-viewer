@@ -1,0 +1,476 @@
+{
+  "stamp": "2026-09-17T00-02-27-238Z",
+  "runs": 5,
+  "stopAtLoader": true,
+  "fixtures": [
+    "principal--inline",
+    "pacific--inline",
+    "blackstone--inline"
+  ],
+  "config": {
+    "review": true,
+    "searchOnStartup": true,
+    "highlightFactsOnStartup": true
+  },
+  "machine": {
+    "platform": "darwin",
+    "arch": "arm64",
+    "cpus": 10,
+    "model": "Apple M1 Max",
+    "totalMemBytes": 68719476736
+  },
+  "chrome": "Chrome/153.0.8010.48",
+  "arms": [
+    {
+      "name": "treatment",
+      "root": "/tmp/ixv-arm-59413d94",
+      "port": 8940,
+      "sha": "59413d94e3224921b0c8935187f68d60d853d54e",
+      "branch": null,
+      "dirty": false,
+      "status": [],
+      "bundleBytes": 5964994,
+      "bundleSha256": "41ff8359615284fc03b7a3763d2db431372f92cd9c2bf4ee9f0972931f97c025"
+    },
+    {
+      "name": "control",
+      "root": "/tmp/ixv-arm-4146ac99",
+      "port": 8941,
+      "sha": "4146ac99fd61197530c9dfd3266bfbb5e32db211",
+      "branch": null,
+      "dirty": false,
+      "status": [],
+      "bundleBytes": 5964878,
+      "bundleSha256": "85b6ab85ef888652e4558a287e5cce2d45dcb82e6ce7cb3d00b6150460ef1d8a"
+    }
+  ],
+  "results": [
+    {
+      "arm": "treatment",
+      "slug": "principal--inline",
+      "run": 0,
+      "loaderRemoved": 27788.39999999106,
+      "loaderRemovedFrame": 27806.4
+    },
+    {
+      "arm": "control",
+      "slug": "principal--inline",
+      "run": 0,
+      "loaderRemoved": 31040.39999999106,
+      "loaderRemovedFrame": 31053.8
+    },
+    {
+      "arm": "control",
+      "slug": "principal--inline",
+      "run": 1,
+      "loaderRemoved": 32031.09999999404,
+      "loaderRemovedFrame": 32045
+    },
+    {
+      "arm": "treatment",
+      "slug": "principal--inline",
+      "run": 1,
+      "loaderRemoved": 24682.20000000298,
+      "loaderRemovedFrame": 24690.1
+    },
+    {
+      "arm": "treatment",
+      "slug": "principal--inline",
+      "run": 2,
+      "loaderRemoved": 24114.10000000894,
+      "loaderRemovedFrame": 24119.7
+    },
+    {
+      "arm": "control",
+      "slug": "principal--inline",
+      "run": 2,
+      "loaderRemoved": 32159.20000000298,
+      "loaderRemovedFrame": 32173.7
+    },
+    {
+      "arm": "control",
+      "slug": "principal--inline",
+      "run": 3,
+      "loaderRemoved": 32007.70000000298,
+      "loaderRemovedFrame": 32024.7
+    },
+    {
+      "arm": "treatment",
+      "slug": "principal--inline",
+      "run": 3,
+      "loaderRemoved": 24508.89999999106,
+      "loaderRemovedFrame": 24522
+    },
+    {
+      "arm": "treatment",
+      "slug": "principal--inline",
+      "run": 4,
+      "loaderRemoved": 24413.09999999404,
+      "loaderRemovedFrame": 24425.8
+    },
+    {
+      "arm": "control",
+      "slug": "principal--inline",
+      "run": 4,
+      "loaderRemoved": 32042.79999999702,
+      "loaderRemovedFrame": 32071.5
+    },
+    {
+      "arm": "treatment",
+      "slug": "pacific--inline",
+      "run": 0,
+      "loaderRemoved": 16100.09999999404,
+      "loaderRemovedFrame": 16105.8
+    },
+    {
+      "arm": "control",
+      "slug": "pacific--inline",
+      "run": 0,
+      "loaderRemoved": 20725,
+      "loaderRemovedFrame": 20742.8
+    },
+    {
+      "arm": "control",
+      "slug": "pacific--inline",
+      "run": 1,
+      "loaderRemoved": 20688.40000000596,
+      "loaderRemovedFrame": 20703.2
+    },
+    {
+      "arm": "treatment",
+      "slug": "pacific--inline",
+      "run": 1,
+      "loaderRemoved": 16028.5,
+      "loaderRemovedFrame": 16035.6
+    },
+    {
+      "arm": "treatment",
+      "slug": "pacific--inline",
+      "run": 2,
+      "loaderRemoved": 15997.800000011921,
+      "loaderRemovedFrame": 16015.8
+    },
+    {
+      "arm": "control",
+      "slug": "pacific--inline",
+      "run": 2,
+      "loaderRemoved": 20986.70000000298,
+      "loaderRemovedFrame": 21001.1
+    },
+    {
+      "arm": "control",
+      "slug": "pacific--inline",
+      "run": 3,
+      "loaderRemoved": 21018.20000000298,
+      "loaderRemovedFrame": 21040.2
+    },
+    {
+      "arm": "treatment",
+      "slug": "pacific--inline",
+      "run": 3,
+      "loaderRemoved": 15957.800000011921,
+      "loaderRemovedFrame": 15978
+    },
+    {
+      "arm": "treatment",
+      "slug": "pacific--inline",
+      "run": 4,
+      "loaderRemoved": 15981.70000000298,
+      "loaderRemovedFrame": 15994.7
+    },
+    {
+      "arm": "control",
+      "slug": "pacific--inline",
+      "run": 4,
+      "loaderRemoved": 20932.19999998808,
+      "loaderRemovedFrame": 20949.2
+    },
+    {
+      "arm": "treatment",
+      "slug": "blackstone--inline",
+      "run": 0,
+      "loaderRemoved": 6645.399999991059,
+      "loaderRemovedFrame": 6659.1
+    },
+    {
+      "arm": "control",
+      "slug": "blackstone--inline",
+      "run": 0,
+      "loaderRemoved": 8202.40000000596,
+      "loaderRemovedFrame": 8234.4
+    },
+    {
+      "arm": "control",
+      "slug": "blackstone--inline",
+      "run": 1,
+      "loaderRemoved": 8190.4000000059605,
+      "loaderRemovedFrame": 8203.6
+    },
+    {
+      "arm": "treatment",
+      "slug": "blackstone--inline",
+      "run": 1,
+      "loaderRemoved": 6605.300000011921,
+      "loaderRemovedFrame": 6617.7
+    },
+    {
+      "arm": "treatment",
+      "slug": "blackstone--inline",
+      "run": 2,
+      "loaderRemoved": 6628.600000008941,
+      "loaderRemovedFrame": 6637.8
+    },
+    {
+      "arm": "control",
+      "slug": "blackstone--inline",
+      "run": 2,
+      "loaderRemoved": 8285,
+      "loaderRemovedFrame": 8294.9
+    },
+    {
+      "arm": "control",
+      "slug": "blackstone--inline",
+      "run": 3,
+      "loaderRemoved": 8247.79999999702,
+      "loaderRemovedFrame": 8261
+    },
+    {
+      "arm": "treatment",
+      "slug": "blackstone--inline",
+      "run": 3,
+      "loaderRemoved": 6634.600000008941,
+      "loaderRemovedFrame": 6644.6
+    },
+    {
+      "arm": "treatment",
+      "slug": "blackstone--inline",
+      "run": 4,
+      "loaderRemoved": 6630.70000000298,
+      "loaderRemovedFrame": 6642.3
+    },
+    {
+      "arm": "control",
+      "slug": "blackstone--inline",
+      "run": 4,
+      "loaderRemoved": 8206.09999999404,
+      "loaderRemovedFrame": 8221.3
+    }
+  ],
+  "summaries": [
+    {
+      "slug": "principal--inline",
+      "arm": "treatment",
+      "loaderRemoved": {
+        "median": 24508.89999999106,
+        "min": 24114.10000000894,
+        "max": 27788.39999999106,
+        "spread": 3674.2999999821186,
+        "n": 5
+      },
+      "loaderRemovedFrame": {
+        "median": 24522,
+        "min": 24119.7,
+        "max": 27806.4,
+        "spread": 3686.7000000000007,
+        "n": 5
+      }
+    },
+    {
+      "slug": "principal--inline",
+      "arm": "control",
+      "loaderRemoved": {
+        "median": 32031.09999999404,
+        "min": 31040.39999999106,
+        "max": 32159.20000000298,
+        "spread": 1118.800000011921,
+        "n": 5
+      },
+      "loaderRemovedFrame": {
+        "median": 32045,
+        "min": 31053.8,
+        "max": 32173.7,
+        "spread": 1119.9000000000015,
+        "n": 5
+      }
+    },
+    {
+      "slug": "pacific--inline",
+      "arm": "treatment",
+      "loaderRemoved": {
+        "median": 15997.800000011921,
+        "min": 15957.800000011921,
+        "max": 16100.09999999404,
+        "spread": 142.2999999821186,
+        "n": 5
+      },
+      "loaderRemovedFrame": {
+        "median": 16015.8,
+        "min": 15978,
+        "max": 16105.8,
+        "spread": 127.79999999999927,
+        "n": 5
+      }
+    },
+    {
+      "slug": "pacific--inline",
+      "arm": "control",
+      "loaderRemoved": {
+        "median": 20932.19999998808,
+        "min": 20688.40000000596,
+        "max": 21018.20000000298,
+        "spread": 329.79999999701977,
+        "n": 5
+      },
+      "loaderRemovedFrame": {
+        "median": 20949.2,
+        "min": 20703.2,
+        "max": 21040.2,
+        "spread": 337,
+        "n": 5
+      }
+    },
+    {
+      "slug": "blackstone--inline",
+      "arm": "treatment",
+      "loaderRemoved": {
+        "median": 6630.70000000298,
+        "min": 6605.300000011921,
+        "max": 6645.399999991059,
+        "spread": 40.099999979138374,
+        "n": 5
+      },
+      "loaderRemovedFrame": {
+        "median": 6642.3,
+        "min": 6617.7,
+        "max": 6659.1,
+        "spread": 41.400000000000546,
+        "n": 5
+      }
+    },
+    {
+      "slug": "blackstone--inline",
+      "arm": "control",
+      "loaderRemoved": {
+        "median": 8206.09999999404,
+        "min": 8190.4000000059605,
+        "max": 8285,
+        "spread": 94.59999999403954,
+        "n": 5
+      },
+      "loaderRemovedFrame": {
+        "median": 8234.4,
+        "min": 8203.6,
+        "max": 8294.9,
+        "spread": 91.29999999999927,
+        "n": 5
+      }
+    }
+  ],
+  "pairedDeltas": [
+    {
+      "slug": "principal--inline",
+      "run": 0,
+      "treatmentMinusControl": {
+        "loaderRemoved": -3252
+      }
+    },
+    {
+      "slug": "principal--inline",
+      "run": 1,
+      "treatmentMinusControl": {
+        "loaderRemoved": -7348.899999991059
+      }
+    },
+    {
+      "slug": "principal--inline",
+      "run": 2,
+      "treatmentMinusControl": {
+        "loaderRemoved": -8045.0999999940395
+      }
+    },
+    {
+      "slug": "principal--inline",
+      "run": 3,
+      "treatmentMinusControl": {
+        "loaderRemoved": -7498.800000011921
+      }
+    },
+    {
+      "slug": "principal--inline",
+      "run": 4,
+      "treatmentMinusControl": {
+        "loaderRemoved": -7629.70000000298
+      }
+    },
+    {
+      "slug": "pacific--inline",
+      "run": 0,
+      "treatmentMinusControl": {
+        "loaderRemoved": -4624.9000000059605
+      }
+    },
+    {
+      "slug": "pacific--inline",
+      "run": 1,
+      "treatmentMinusControl": {
+        "loaderRemoved": -4659.9000000059605
+      }
+    },
+    {
+      "slug": "pacific--inline",
+      "run": 2,
+      "treatmentMinusControl": {
+        "loaderRemoved": -4988.899999991059
+      }
+    },
+    {
+      "slug": "pacific--inline",
+      "run": 3,
+      "treatmentMinusControl": {
+        "loaderRemoved": -5060.399999991059
+      }
+    },
+    {
+      "slug": "pacific--inline",
+      "run": 4,
+      "treatmentMinusControl": {
+        "loaderRemoved": -4950.499999985099
+      }
+    },
+    {
+      "slug": "blackstone--inline",
+      "run": 0,
+      "treatmentMinusControl": {
+        "loaderRemoved": -1557.0000000149012
+      }
+    },
+    {
+      "slug": "blackstone--inline",
+      "run": 1,
+      "treatmentMinusControl": {
+        "loaderRemoved": -1585.0999999940395
+      }
+    },
+    {
+      "slug": "blackstone--inline",
+      "run": 2,
+      "treatmentMinusControl": {
+        "loaderRemoved": -1656.3999999910593
+      }
+    },
+    {
+      "slug": "blackstone--inline",
+      "run": 3,
+      "treatmentMinusControl": {
+        "loaderRemoved": -1613.199999988079
+      }
+    },
+    {
+      "slug": "blackstone--inline",
+      "run": 4,
+      "treatmentMinusControl": {
+        "loaderRemoved": -1575.3999999910593
+      }
+    }
+  ]
+}
